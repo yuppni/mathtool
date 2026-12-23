@@ -7,6 +7,7 @@ from cli import create_parser
 from calc import arrays
 from calc.sorting import METHODS
 from time import perf_counter
+from calc.selection import statistic
 
 def handle_solve(args):
     """Получает коэффициенты из args или с клавиатуры, выводит решение и возвращает код 0."""
@@ -224,6 +225,26 @@ def handle_search(args):
     )
     return 0
 
+def handle_select(args):
+    """Находит и выводит значение порядковой статистики."""
+    values = read_array(args.input)
+
+    result = statistic(values, args.rank, args.seed)
+
+    print(f"Значение порядковой статистики: {result}")
+    return 0
+
+
+def handle_shuffle(args):
+    """Перемешивает массив и выводит результат."""
+    values = read_array(args.input)
+
+    arrays.shuffle(values, args.seed)
+
+    output_array(values, args.output)
+    print("Массив перемешан.")
+    return 0
+
 # Каждой команде соответствует свой обработчик
 HANDLERS = {
     "solve": handle_solve,
@@ -233,6 +254,8 @@ HANDLERS = {
     "fill": handle_fill,
     "sort": handle_sort,
     "search": handle_search,
+    "select": handle_select,
+    "shuffle": handle_shuffle,
 }
 
 

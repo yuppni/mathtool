@@ -125,5 +125,40 @@ def create_parser():
         "-i", "--input",
         help="файл с массивом по возрастанию"
     )
+
+    # Поиск порядковой статистики
+    select_parser = commands.add_parser(
+        "select", help="поиск порядковой статистики", allow_abbrev=False
+    )
+    select_parser.add_argument(
+        "-k", "--rank", type=int, required=True,
+        help="номер порядковой статистики"
+    )
+    select_parser.add_argument(
+        "-i", "--input",
+        help="файл с исходным массивом"
+    )
+    select_parser.add_argument(
+        "--seed", type=int,
+        help="начальное значение генератора"
+    )
+
+    # Перемешивание массива
+    shuffle_parser = commands.add_parser(
+        "shuffle", help="перемешивание массива", allow_abbrev=False
+    )
+    shuffle_parser.add_argument(
+        "-i", "--input",
+        help="файл с исходным массивом"
+    )
+    shuffle_parser.add_argument(
+        "--seed", type=int,
+        help="начальное значение генератора"
+    )
+    shuffle_parser.add_argument(
+        "-o", "--output",
+        help="файл для перемешанного массива"
+    )
+
     # Возвращаем настроенный разборщик в mathtool.py
     return parser
