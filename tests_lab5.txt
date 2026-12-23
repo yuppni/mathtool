@@ -1,0 +1,97 @@
+ЛАБОРАТОРНАЯ РАБОТА № 5
+Поиск, перемешивание и модульные тесты
+
+Исходный файл selection.txt:
+12 71 35 80 61 50 87 11 20
+
+1. Поиск порядковой статистики.
+
+python mathtool.py select -k 4 -i selection.txt --seed 1
+echo $LASTEXITCODE
+Ожидаемый результат: 35, код 0.
+
+2. Недопустимый номер статистики.
+
+python mathtool.py select -k 0 -i selection.txt
+echo $LASTEXITCODE
+Ожидаемый результат: ошибка, код 1.
+
+python mathtool.py select -k 10 -i selection.txt
+echo $LASTEXITCODE
+Ожидаемый результат: ошибка, код 1.
+
+python mathtool.py select -k abc -i selection.txt
+echo $LASTEXITCODE
+Ожидаемый результат: ошибка argparse, код 2.
+
+3. Перемешивание массива и запись в файл.
+
+python mathtool.py shuffle -i selection.txt --seed 1 -o shuffled.txt
+echo $LASTEXITCODE
+Ожидаемый результат: записано 9 элементов, код 0.
+
+4. Проверка воспроизводимости перемешивания.
+
+python mathtool.py shuffle -i selection.txt --seed 1 -o shuffled2.txt
+echo $LASTEXITCODE
+
+(Get-Content shuffled.txt -Raw) -eq (Get-Content shuffled2.txt -Raw)
+Ожидаемый результат: True.
+
+5. Поиск порядковой статистики с вводом с клавиатуры.
+
+python mathtool.py select -k 2
+Ввести: 5 2 2 9
+Затем нажать Enter два раза.
+echo $LASTEXITCODE
+Ожидаемый результат: 2, код 0.
+
+6. Перемешивание с вводом с клавиатуры.
+
+python mathtool.py shuffle --seed 1
+Ввести: 1 2 3 4 5
+Затем нажать Enter два раза.
+echo $LASTEXITCODE
+Ожидаемый результат: 3 4 5 1 2, код 0.
+
+7. Проверка отсутствующего входного файла.
+
+python mathtool.py shuffle -i nonexistent.txt
+echo $LASTEXITCODE
+Ожидаемый результат: ошибка чтения, код 1.
+
+8. Проверка невозможности записи в файл.
+
+python mathtool.py shuffle -i selection.txt -o .
+echo $LASTEXITCODE
+Ожидаемый результат: ошибка записи, код 1.
+
+9. Проверка пустого массива.
+
+python mathtool.py select -k 1
+Не вводить числа, нажать Enter.
+echo $LASTEXITCODE
+Ожидаемый результат: ошибка, код 1.
+
+10. Проверка недопустимого значения элемента.
+
+python mathtool.py select -k 1
+Ввести: 101
+Затем нажать Enter два раза.
+echo $LASTEXITCODE
+Ожидаемый результат: ошибка диапазона, код 1.
+
+11. Проверка совместной работы сортировки и поиска после перемешивания.
+
+python mathtool.py sort -m quick -i shuffled.txt -o sorted_lab5.txt
+echo $LASTEXITCODE
+Ожидаемый результат: массив отсортирован, код 0.
+
+python mathtool.py search -v 35 -i sorted_lab5.txt
+echo $LASTEXITCODE
+Ожидаемый результат: число 35 имеет позицию 4, код 0.
+
+12. Запуск модульных тестов.
+
+python -m unittest discover -s tests -v
+Ожидаемый результат: Ran 8 tests, OK.
